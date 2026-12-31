@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruban Industries</title>
+<style>
+body{margin:0;background:#000 url(logo.png) center/90% no-repeat fixed;color:#9ef;font-family:sans-serif;text-align:center}
+.shade{background:rgba(0,0,0,.65);min-height:100vh;padding:20px}
+section{display:none;margin:30px auto;max-width:420px}
+button{background:none;border:2px solid #0ff;color:#0ff;padding:12px 28px;font-size:18px;border-radius:30px}
+img,video{width:100%;border-radius:12px;border:1px solid #0ff}
+.note{font-family:cursive;font-size:22px;color:#fff}
+.bar{height:14px;border:1px solid #0ff;border-radius:8px}
+#fill{height:100%;width:0;background:#0ff}
+</style></head><body><div class="shade">
+<section id="s0" style="display:block"><h2>RUBAN INDUSTRIES</h2><button onclick="go(1)">Start</button></section>
+<section id="s1"><h2>Welcome, <span id="name"></span></h2><p id="jarvis"></p><button onclick="go(2)">Next</button></section>
+<section id="s2"><p>Message from Ruban</p><video src="note.mp4" controls playsinline></video><br><br><button onclick="go(3)">Next</button></section>
+<section id="s3"><img src="photo.jpg"><p class="note">Happy New Year! Thanks for being by my side always. - Ruban</p><button onclick="go(4)">Next</button></section>
+<section id="s4"><h2>2027 UPGRADE</h2><div class="bar"><div id="fill"></div></div><p id="done"></p></section>
+</div>
+<script>
+const NAME="Riyaz";
+document.getElementById("name").textContent=NAME;
+function go(n){document.querySelectorAll("section").forEach(s=>s.style.display="none");
+document.getElementById("s"+n).style.display="block";
+if(n==1)type("Good evening, "+NAME+". Mr. Ruban says 2027 is ready to install.");
+if(n==4)upgrade();}
+function type(t){let i=0,e=document.getElementById("jarvis");e.textContent="";
+const x=setInterval(()=>{e.textContent+=t[i++];if(i>=t.length)clearInterval(x)},50);}
+function upgrade(){let w=0;const f=document.getElementById("fill");
+const x=setInterval(()=>{f.style.width=(++w)+"%";if(w>=100){clearInterval(x);
+document.getElementById("done").textContent="Upgrade complete. Happy New Year, "+NAME+"!"}},40);}
+</script></body></html>
